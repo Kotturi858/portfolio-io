@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import {
@@ -12,6 +12,7 @@ import { DpsvgComponent } from './dpsvg/dpsvg.component';
   imports: [MatTooltipModule, MatCardModule, DpsvgComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   animations: [
     swingOnEnterAnimation(),
     flipOnEnterAnimation(),

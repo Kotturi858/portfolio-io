@@ -1,9 +1,10 @@
-import { AfterViewInit, Component, ElementRef, Renderer2, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, Renderer2, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'app-dpsvg',
   imports: [],
   templateUrl: './dpsvg.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './dpsvg.component.scss'
 })
 export class DpsvgComponent implements AfterViewInit {

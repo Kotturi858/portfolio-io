@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'app-resume',
   imports: [],
   templateUrl: './resume.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './resume.component.scss',
 })
 export class ResumeComponent {
