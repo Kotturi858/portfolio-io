@@ -8,9 +8,5 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
   styleUrl: './footer.component.scss',
 })
 export class FooterComponent {
-  backToTop(): void {
-    window.scrollTo({ top: 0 });
-  }
-
   readonly currentYear = new Date().getFullYear();
 }
