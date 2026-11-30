@@ -1,86 +1,151 @@
-<div class="projects-section">
+<section class="projects-section" aria-labelledby="projects-title">
   <header class="portfolio-heading">
     <p class="eyebrow">Portfolio</p>
-    <h1 class="projects-title">Projects</h1>
-    </header>
+    <h1 class="projects-title" id="projects-title">Projects</h1>
+  </header>
 
   <div class="projects-grid">
-    @for(project of projects; track project.name) {
-      <div class="project-card" (click)="toggleCardFlip($event)">
-        <div class="card-inner" [class.flipped]="project.isFlipped">
-          <div class="card-front">
-            <div class="project-image" [class.project-image--placeholder]="!project.displayPic">
-              @if (project.displayPic) {
-                <img
-                  src="../../../assets/{{ project.displayPic }}"
-                  alt="{{ project.name }}"
-                  />
-                } @else {
-                  <div class="project-art" [style.background]="project.cover" role="img" [attr.aria-label]="project.name + ' preview'">
-                    <span>{{ project.initials }}</span>
-                    <small>{{ project.name }}</small>
-                  </div>
-                }
-              </div>
-              <div class="project-title">
-                <h3>{{ project.name }}</h3>
-              </div>
+    @for (project of projects; track project.name; let index = $index) {
+      <article
+        class="project-card"
+        [style.--pin-color]="project.pinColor"
+        [style.--card-tilt]="project.tilt"
+        (click)="openProjectFromCard(project, projectCard)"
+        #projectCard
+      >
+        <span class="board-pin" aria-hidden="true"></span>
+        <div class="project-image">
+          @if (project.blueprintImage) {
+            <img
+              [src]="project.blueprintImage"
+              [alt]="'Blueprint illustration for ' + project.name"
+              loading="lazy"
+              decoding="async"
+              draggable="false"
+            />
+          } @else {
+            <div class="project-art project-art--blueprint" role="img" [attr.aria-label]="project.name + ' blueprint preview'">
+              <span>{{ project.name.slice(0, 2) }}</span>
+              <small>{{ project.name }}</small>
             </div>
-            <div class="card-back">
-              <div class="project-details">
-                <div class="description-container">
-                  <p class="project-description">
-                    {{
-                    project.description.length > 100
-                    ? (project.description | slice : 0 : 100) + "..."
-                    : project.description
-                    }}
-                  </p>
-                  @if (project.description.length > 100) {
-                    <button
-                      class="read-more-btn"
-                      (click)="showFullDescription(project)"
-                      >
-                      Read More
-                    </button>
-                  }
-                </div>
-                <div class="project-tags">
-                  @for(tag of project.tags; track tag) {
-                    <span class="tag">{{ tag }}</span>
-                  }
-                </div>
-                @if (project.name === 'Kallos Galleria') {
-                  <a routerLink="/projects/kallos-galleria" (click)="$event.stopPropagation()">Read the project story</a>
-                }
-                @if (project.redirectionUrl) {
-                  <a class="project-link" [href]="project.redirectionUrl" target="_blank" rel="noopener noreferrer">
-                    <span>Live demo</span>
-                    <svg
-                      viewBox="0 0 24 24"
-                      width="16"
-                      height="16"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      fill="none"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      >
-                      <line x1="5" y1="12" x2="19" y2="12"></line>
-                      <polyline points="12 5 19 12 12 19"></polyline>
-                    </svg>
-                  </a>
-                } @else {
-                  <span class="project-link project-link--unavailable" aria-label="Live demo not available">Demo unavailable</span>
-                }
-              </div>
-            </div>
-          </div>
+          }
+          <span class="project-number">{{ (index + 1).toString().padStart(2, '0') }}</span>
         </div>
-      }
-    </div>
+
+        <div class="project-content">
+          <p class="project-category">{{ project.category }}</p>
+          <h2>{{ project.name }}</h2>
+          <p class="project-description">{{ project.description }}</p>
+
+          <ul class="project-tags" aria-label="Technologies">
+            @for (tag of project.tags.slice(0, 3); track tag) {
+              <li>{{ tag }}</li>
+            }
+          </ul>
+
+          <button
+            #learnMoreButton
+            class="learn-more"
+            type="button"
+            [attr.aria-label]="'Learn more about ' + project.name"
+            (click)="$event.stopPropagation(); openProjectDetails(project, learnMoreButton)"
+          >
+            <span>Learn more</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </button>
+        </div>
+      </article>
+    }
   </div>
+</section>
 
-  <br />
-  <br />
+@if (selectedProject; as project) {
+  <div
+    class="project-dialog-backdrop"
+    [class.is-closing]="isDialogClosing"
+    role="presentation"
+    tabindex="-1"
+    (click)="closeProjectDetails()"
+    (keydown.escape)="$event.stopPropagation(); closeProjectDetails()"
+  >
+    <section
+      #projectDialog
+      class="project-dialog"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-labelledby]="'project-dialog-title'"
+      (click)="$event.stopPropagation()"
+    >
+      <button #dialogCloseButton class="dialog-close" type="button" aria-label="Close project details" (click)="closeProjectDetails()">
+        <span aria-hidden="true">×</span>
+      </button>
 
+      <div class="dialog-art">
+        @if (project.blueprintImage) {
+          <img [src]="project.blueprintImage" [alt]="'Blueprint illustration for ' + project.name" />
+        } @else {
+          <div class="project-art project-art--blueprint" role="img" [attr.aria-label]="project.name + ' blueprint preview'">
+            <span>{{ project.name.slice(0, 2) }}</span>
+            <small>{{ project.name }}</small>
+          </div>
+        }
+      </div>
+
+      <div class="dialog-content">
+        <p class="project-category">{{ project.category }}</p>
+        <h2 id="project-dialog-title">{{ project.name }}</h2>
+        <p class="dialog-overview">{{ project.description }}</p>
+
+        <div class="project-detail-sections">
+          <section>
+            <h3>Problem it solves</h3>
+            <p>{{ project.problem }}</p>
+          </section>
+          <section>
+            <h3>Architecture &amp; stack</h3>
+            <p>{{ project.architecture }}</p>
+          </section>
+          @if (project.highlights.length) {
+            <section>
+              <h3>Highlights</h3>
+              <ul>
+                @for (highlight of project.highlights; track highlight) {
+                  <li>{{ highlight }}</li>
+                }
+              </ul>
+            </section>
+          }
+        </div>
+
+        <ul class="dialog-tags" aria-label="Technologies used">
+          @for (tag of project.tags; track tag) {
+            <li>{{ tag }}</li>
+          }
+        </ul>
+
+        <div class="project-actions">
+          @if (project.redirectionUrl) {
+            <a class="project-action project-action--primary" [href]="project.redirectionUrl" target="_blank" rel="noopener noreferrer">
+              Open live demo
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6m-11 4L20 4M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6" /></svg>
+            </a>
+          } @else {
+            <span class="project-action project-action--unavailable">Live demo unavailable</span>
+          }
+
+          @if (project.demoVideoUrl) {
+            <a class="project-action project-action--secondary" [href]="project.demoVideoUrl" target="_blank" rel="noopener noreferrer">
+              Watch demo video
+            </a>
+          }
+
+          @if (project.caseStudyUrl) {
+            <a class="project-action project-action--secondary" [routerLink]="project.caseStudyUrl">Read project story</a>
+          }
+        </div>
+      </div>
+    </section>
+  </div>
+}
