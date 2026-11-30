@@ -2,6 +2,21 @@
   @if (pageMode || isOpen) {
     <section class="chat-panel" role="dialog" aria-labelledby="chat-title" aria-modal="false">
       <header class="chat-header">
+        <div #mascot class="chat-mascot" [attr.data-state]="mascotState" aria-hidden="true">
+          <svg viewBox="0 0 56 56" focusable="false">
+            <circle class="mascot-halo" cx="28" cy="28" r="27" />
+            <g class="mascot-bot">
+              <path d="M28 7v5" class="mascot-antenna" />
+              <circle cx="28" cy="6" r="2.2" class="mascot-antenna-tip" />
+              <rect x="10" y="13" width="36" height="35" rx="13" class="mascot-face" />
+              <g class="mascot-eyes">
+                <ellipse cx="21" cy="28" rx="2.3" ry="3.1" class="mascot-eye" />
+                <ellipse cx="35" cy="28" rx="2.3" ry="3.1" class="mascot-eye" />
+              </g>
+              <path d="M22 37q6 5 12 0" class="mascot-mouth" />
+            </g>
+          </svg>
+        </div>
         <div>
           <p class="chat-eyebrow">PORTFOLIO ASSISTANT</p>
           <h2 id="chat-title">Ask Bharath</h2>
@@ -47,6 +62,7 @@
           id="chat-message"
           name="message"
           [(ngModel)]="draft"
+          (ngModelChange)="onDraftChange($event)"
           maxlength="1000"
           autocomplete="off"
           placeholder="Ask a question…"
