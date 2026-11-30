@@ -27,6 +27,22 @@
   background: #1f1f1f;
 }
 
+.chat-backdrop {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: default;
+}
+
+.chat-launcher:not(.chat-page-mode) .chat-panel,
+.chat-launcher:not(.chat-page-mode) .chat-toggle {
+  position: relative;
+  z-index: 1;
+}
+
 .chat-toggle {
   min-height: 3rem;
   padding: .75rem 1.1rem;

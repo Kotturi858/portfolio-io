@@ -1,4 +1,7 @@
 <div class="chat-launcher" [class.chat-page-mode]="pageMode">
+  @if (isOpen && !pageMode) {
+    <button class="chat-backdrop" type="button" aria-label="Close chat" (click)="isOpen = false"></button>
+  }
   @if (pageMode || isOpen) {
     <section class="chat-panel" role="dialog" aria-labelledby="chat-title" aria-modal="false">
       <header class="chat-header">
