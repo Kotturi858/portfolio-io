@@ -15,20 +15,20 @@
 .contact-links a {
   color: inherit;
   text-decoration: underline;
-  text-decoration-color: rgba(196, 161, 255, 0.6);
+  text-decoration-color: rgba(215, 180, 143, 0.6);
   text-underline-offset: 0.2em;
   cursor: pointer;
   transition: color 160ms ease, text-decoration-color 160ms ease;
 }
 
 .contact-links a:hover {
-  color: #c4a1ff;
+  color: var(--theme-sand);
   text-decoration-color: currentColor;
 }
 
 .contact-links a:focus-visible {
   border-radius: 0.2rem;
-  outline: 2px solid #c4a1ff;
+  outline: 2px solid var(--theme-sand);
   outline-offset: 3px;
 }
 
@@ -50,4 +50,11 @@
     row-gap: 0.35rem;
     font-size: 0.9rem;
   }
+}
+
+.contact-links {
+  padding: .55rem .9rem;
+  background: var(--surface-inset);
+  border-radius: var(--surface-radius);
+  box-shadow: var(--depth-inset);
 }

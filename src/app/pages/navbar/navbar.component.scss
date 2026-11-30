@@ -15,7 +15,7 @@ nav {
   padding: .25rem;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 2rem;
-  background: linear-gradient(145deg, rgba(81, 71, 93, .78), rgba(28, 26, 32, .84) 52%);
+  background: linear-gradient(145deg, rgba(66, 78, 96, .78), rgba(32, 35, 49, .84) 52%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .13), 0 4px 16px rgba(0, 0, 0, .18);
   -webkit-backdrop-filter: blur(12px) saturate(115%);
   backdrop-filter: blur(12px) saturate(115%);
@@ -29,5 +29,8 @@ a {
 }
 
 a:hover { background: rgba(255, 255, 255, .1); }
-a.active { background: #583683; color: white; }
-a:focus-visible { outline: 2px solid #dec8ff; outline-offset: -2px; }
+a.active { background: var(--theme-action); color: var(--theme-canvas); }
+a:focus-visible { outline: 2px solid var(--theme-sand); outline-offset: -2px; }
+
+nav { box-shadow: var(--depth-floating); }
+a.active, a:active { box-shadow: var(--depth-inset); }

@@ -55,7 +55,7 @@
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.07);
-  color: #e5d7ff;
+  color: var(--theme-sand);
   font-size: 0.95rem;
 }
 
@@ -65,7 +65,7 @@
   justify-content: center;
   margin-top: 10px;
   text-decoration: none;
-  color: #f5f5f5;
+  color: var(--theme-text);
   transition: opacity 0.3s;
 }
 
@@ -74,5 +74,5 @@
 }
 
 :host ::ng-deep .om-typewriter-text:after  {
-  background-color: #f5f5f5;
+  background-color: var(--theme-text);
 }

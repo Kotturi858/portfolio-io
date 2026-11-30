@@ -46,7 +46,7 @@ export class ProjectsComponent implements OnDestroy {
         'Project stories and a portfolio assistant interface.',
       ],
       tags: ['Angular', 'Bootstrap', 'Angular Material', 'Animations'],
-      pinColor: '#ff785f',
+      pinColor: '#bd9977',
       tilt: '-1deg',
     },
     {
@@ -61,7 +61,7 @@ export class ProjectsComponent implements OnDestroy {
         'Java and Angular full-stack implementation.',
       ],
       tags: ['Angular', 'PrimeNG', 'RxJS', 'Spring Boot', 'PostgreSQL'],
-      pinColor: '#638cff',
+      pinColor: '#8ba0ac',
       tilt: '1.2deg',
     },
     {
@@ -77,7 +77,7 @@ export class ProjectsComponent implements OnDestroy {
         'Sticky alerts and animated notifications.',
       ],
       tags: ['Angular', 'npm', 'TypeScript'],
-      pinColor: '#ff785f',
+      pinColor: '#96a6a9',
       tilt: '0.8deg',
     },
   ];

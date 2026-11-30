@@ -6,7 +6,7 @@
 
 
 html {
-  @include mat.theme((color: (theme-type: light,
+  @include mat.theme((color: (theme-type: dark,
         primary: mat.$azure-palette,
         tertiary: mat.$blue-palette,
       ),
@@ -39,13 +39,13 @@ body.mat-typography {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1F1F1F;
+  background: var(--theme-canvas);
   border-radius: 10px;
   opacity: 0.2;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #1F1F1F;
+  background: var(--theme-canvas);
   opacity: 1;
 }
 :root {
@@ -58,15 +58,31 @@ body.mat-typography {
 }
 .portfolio-heading :is(h1, h2) {
   margin: 0;
-  color: #fafafa;
+  color: var(--theme-text);
   font: 700 1.75rem/1.2 var(--portfolio-sans);
   letter-spacing: -.025em;
 }
 .portfolio-heading .eyebrow {
   margin: 0 0 .4rem;
-  color: #b8adc9;
+  color: var(--theme-sand);
   font: 500 .75rem/1.5 var(--portfolio-mono);
   letter-spacing: .09em;
   text-transform: uppercase;
 }
 .skill-chip, .project-tags .tag { font-family: var(--portfolio-mono); }
+:root {
+  --theme-canvas: #202331;
+  --theme-sand: #d7b48f;
+  --theme-action: #bd9977;
+  --theme-slate: #424e60;
+  --theme-muted: #b7c3c7;
+  --theme-text: #f0ede7;
+  --theme-edge: #536071;
+  --surface-raised: #303746;
+  --surface-inset: #191d29;
+  --surface-edge: rgba(193, 204, 212, .13);
+  --depth-raised: inset 0 1px 0 rgba(255,255,255,.08), 0 4px 9px rgba(0,0,0,.28);
+  --depth-inset: inset 0 2px 5px rgba(0,0,0,.46), 0 1px 0 rgba(255,255,255,.06);
+  --depth-floating: inset 0 1px 0 rgba(255,255,255,.13), 0 12px 32px rgba(0,0,0,.36);
+  --surface-radius: 1rem;
+}
