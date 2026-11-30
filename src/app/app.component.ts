@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+
 import { Component } from '@angular/core';
 import { AboutComponent } from './pages/about/about.component';
 import { ContactComponent } from './pages/contact/contact.component';
@@ -11,15 +11,14 @@ import { ResumeComponent } from './pages/resume/resume.component';
 @Component({
   selector: 'app-root',
   imports: [
-    CommonModule,
     NavbarComponent,
     HomeComponent,
     ContactComponent,
     AboutComponent,
     ProjectsComponent,
     FooterComponent,
-    ResumeComponent,
-  ],
+    ResumeComponent
+],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
   animations: [],

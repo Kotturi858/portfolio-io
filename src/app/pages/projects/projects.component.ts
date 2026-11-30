@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+
 import { Component, Inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
@@ -27,7 +27,7 @@ export class ProjectDescriptionDialog {
 
 @Component({
   selector: 'app-projects',
-  imports: [MatButtonModule, CommonModule, MatDialogModule],
+  imports: [MatButtonModule, MatDialogModule],
   templateUrl: './projects.component.html',
   styleUrl: './projects.component.scss',
 })
