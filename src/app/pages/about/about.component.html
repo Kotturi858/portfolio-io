@@ -21,7 +21,7 @@
         @for(item of extractvalues(); track item; let index1 = $index) {
         <section class="section col-md-4 col-12 my-2" [attr.aria-label]="item | titlecase">
           <h3 class="skill-category">{{ item | titlecase }}</h3>
-          <om-fade direction="up">
+          <div class="skill-reveal">
             <div
               class="skill-list"
               [style.display]="accordionItem.expanded ? '' : 'none'"
@@ -49,12 +49,12 @@
               </span>
               }
             </div>
-          </om-fade>
+          </div>
         </section>
         }
       </div>
       } @if(accordionItem.expanded && index === 1) {
-      <om-tracing-beam [strokeColor]="'#e3e1e1'">
+      <section class="experience-track">
         <div class="container mt-3 mx-0 px-0">
           <div>
             <div>
@@ -99,16 +99,16 @@
             </div>
           </div>
         </div>
-      </om-tracing-beam>
+      </section>
       } @if(accordionItem.expanded && index === 2) {
-      <om-timeline
-        [data]="timelineData"
-        [orientation]="'switch'"
-        [entriesGap]="'4rem'"
-        [titleGap]="'1rem'"
-        [gradientColors]="['red', 'yellow']"
-      >
-      </om-timeline>
+      <div class="education-track">
+        @for (entry of timelineData; track entry.title) {
+          <article>
+            <p>{{ entry.title }}</p>
+            <div [innerHTML]="entry.content"></div>
+          </article>
+        }
+      </div>
       }
     </cdk-accordion-item>
     }

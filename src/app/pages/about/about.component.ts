@@ -7,9 +7,6 @@ import {
   Component,
 } from '@angular/core';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { NgxFadeComponent } from '@omnedia/ngx-fade';
-import { NgxTracingBeamComponent } from '@omnedia/ngx-tracing-beam';
-import { NgxTimelineComponent, TimelineEntry } from '@omnedia/ngx-timeline';
 
 // Define the type for a skill object
 interface Skill {
@@ -37,9 +34,6 @@ interface SkillTags {
     CdkAccordionModule,
     MatTooltipModule,
     CommonModule,
-    NgxFadeComponent,
-    NgxTracingBeamComponent,
-    NgxTimelineComponent,
   ],
   templateUrl: './about.component.html',
   styleUrl: './about.component.scss',
@@ -209,7 +203,7 @@ export class AboutComponent implements AfterViewInit {
       },
     ],
   };
-  timelineData: TimelineEntry[] = [
+  readonly timelineData = [
     {
       title: 'August 2018 - July 2021',
       content: `<div class="education-item">

@@ -123,3 +123,17 @@
     font-size: 1.1rem;
   }
 }
+
+.experience-track, .education-track {
+  display: block;
+  margin: 1rem;
+  padding-inline-start: 1.25rem;
+  border-inline-start: 2px solid #b792e8;
+}
+.education-track article + article { margin-top: 2rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .skill-reveal { animation: reveal-skills .45s ease-out; }
+  @keyframes reveal-skills {
+    from { opacity: 0; transform: translateY(.5rem); }
+  }
+}
