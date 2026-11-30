@@ -19,86 +19,38 @@
       @if(accordionItem.expanded && index === 0) {
       <div class="row d-flex justify-content-between flex-wrap mx-3">
         @for(item of extractvalues(); track item; let index1 = $index) {
-        <div class="section col-md-4 col-12 my-2">
-          <div
-            class="px-sm-2"
-            style="
-              font-family: 'Montserrat Subrayada', serif;
-              font-weight: 700;
-              font-style: normal;
-            "
-          >
-            {{ item }}
-          </div>
+        <section class="section col-md-4 col-12 my-2" [attr.aria-label]="item | titlecase">
+          <h3 class="skill-category">{{ item | titlecase }}</h3>
           <om-fade direction="up">
             <div
-              class="example-accordion-item-body d-flex gap-3 flex-wrap px-2"
-              role="region"
+              class="skill-list"
               [style.display]="accordionItem.expanded ? '' : 'none'"
               [attr.id]="'accordion-body-' + index"
               [attr.aria-labelledby]="'accordion-header-' + index"
             >
-              @for(skill of skillTags[item]; track skill.tooltip; let index2 =
-              $index) { @if(item === 'concepts' || item ==='architecture'){
-              <div>
+              @for(skill of skillTags[item]; track skill.tooltip) {
+              <span class="skill-chip" [matTooltip]="skill.tooltip">
+                @if(item === 'concepts' || item === 'architecture') {
                 <span
                   class="material-symbols-outlined"
-                  style="font-size: 50px"
-                  [matTooltip]="skill.tooltip"
-                  #tooltip="matTooltip"
-                  role="dialog"
+                  aria-hidden="true"
                 >
                   {{ skill.assetDet }}
                 </span>
-                <div
-                  class="progress mt-2"
-                  style="height: 6px"
-                  role="progressbar"
-                  aria-label="Basic example"
-                  aria-valuenow="75"
-                  aria-valuemin="0"
-                  aria-valuemax="100"
-                  [matTooltip]="skill.learnedStatus / 10 + '/' + 10"
-                  #tooltip="matTooltip"
-                >
-                  <div
-                    class="progress-bar progress-bar-striped"
-                    [ngClass]="getDynamicStyles(skill.learnedStatus)"
-                    [style.width.%]="skill.learnedStatus"
-                  ></div>
-                </div>
-              </div>
-              } @else {
-              <div>
+                } @else {
                 <img
                   src="../../../assets/tech-icons/{{ skill.assetDet }}"
-                  width="50px"
+                  width="24"
+                  height="24"
                   [alt]="skill.tooltip"
-                  [matTooltip]="skill.tooltip"
-                  #tooltip="matTooltip"
                 />
-                <div
-                  class="progress mt-2"
-                  style="height: 6px"
-                  role="progressbar"
-                  aria-label="Basic example"
-                  aria-valuenow="75"
-                  aria-valuemin="0"
-                  aria-valuemax="100"
-                  [matTooltip]="skill.learnedStatus / 10 + '/' + 10"
-                  #tooltip="matTooltip"
-                >
-                  <div
-                    class="progress-bar progress-bar-striped"
-                    [ngClass]="getDynamicStyles(skill.learnedStatus)"
-                    [style.width.%]="skill.learnedStatus"
-                  ></div>
-                </div>
-              </div>
-              } }
+                }
+                <span>{{ skill.tooltip | titlecase }}</span>
+              </span>
+              }
             </div>
           </om-fade>
-        </div>
+        </section>
         }
       </div>
       } @if(accordionItem.expanded && index === 1) {
@@ -116,22 +68,17 @@
                   by 40%
                 </li>
                 <li>
-                  Architected and implemented scalable solutions using Angular,
-                  Java Spring Boot, and Node.js, handling better data
-                  processing.
+                  Designed and implemented scalable full-stack features using
+                  Angular, Java, Spring Boot, and Node.js, with a focus on data
+                  processing and maintainability.
                 </li>
                 <li>
-                  Established robust testing protocols, achieving 95% code
-                  coverage through comprehensive unit and functional testing
+                  Built unit and functional test coverage to 95% using Jasmine
+                  on the frontend and JUnit on the backend.
                 </li>
                 <li>
                   Mentored a team of 4 junior developers, conducting code
                   reviews and technical sessions to enhance team capabilities
-                </li>
-                <li>
-                  Wrote unit test cases using Jasmine for frontend and JUnit for
-                  backend to maintain code quality and prevent regression
-                  issues.
                 </li>
               </ul>
             </div>

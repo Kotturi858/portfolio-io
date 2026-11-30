@@ -34,62 +34,63 @@ export class ProjectDescriptionDialog {
 export class ProjectsComponent {
   projects = [
     {
-      name: 'portfolio',
+      name: 'Portfolio',
       displayPic: 'portfolio-hommie.jpeg',
+      initials: 'BK',
+      cover: 'linear-gradient(135deg, #32205f, #9c57d8)',
       redirectionUrl: 'https://kotturi.netlify.app/',
-      description:
-        'This site helps create a closer connection between us while also offering me access to a wider range of opportunities. It fosters stronger interactions and provides the platform for both personal and professional growth through new possibilities.',
-      tags: [
-        'Angular',
-        'Bootstrap',
-        'NGXUI library',
-        'material',
-        'angular animations',
-      ],
+      description: 'A portfolio of my full-stack experience, selected projects, and ways to get in touch.',
+      tags: ['Angular', 'Bootstrap', 'Angular Material', 'Animations'],
       isFlipped: false,
     },
     {
-      name: 'quizzie',
-      displayPic: 'work-in-progress.gif',
+      name: 'Quizzie',
+      displayPic: '',
+      initials: 'Q',
+      cover: 'linear-gradient(135deg, #162447, #5b4b9a)',
       redirectionUrl: '',
-      description:
-        'This site allows you to participate in quizzes across various programming languages, enabling you to test your skills and compete against other players. It provides a platform for learning, growth, and friendly competition in programming challenges.',
-      tags: ['Angular', 'PrimeNG', 'rxjs', 'Spring Boot', 'PostgreSQL'],
+      description: 'A programming quiz platform built with Angular, Spring Boot, and PostgreSQL.',
+      tags: ['Angular', 'PrimeNG', 'RxJS', 'Spring Boot', 'PostgreSQL'],
       isFlipped: false,
     },
     {
       name: 'Kallos Galleria',
-      displayPic: 'work-in-progress.gif',
+      displayPic: '',
+      initials: 'KG',
+      cover: 'linear-gradient(135deg, #164a50, #47a99b)',
       redirectionUrl: 'https://chitra-kala.vercel.app/',
-      description: 'A modern gallery app for uploading, organizing, and displaying high-quality images with smooth scrolling, lazy loading, and a seamless user experience.',
-      tags: ['Angular', 'Node.js', 'AWS - S3', 'NgOptimisedImage'],
+      description: 'An image gallery with AWS S3 storage, high-resolution uploads, and optimized image loading.',
+      tags: ['Angular', 'Node.js', 'AWS S3', 'NgOptimizedImage'],
       isFlipped: false,
     },
     {
-      name: 'Kotturi-toaster',
+      name: 'Kotturi Toaster',
       displayPic: 'toaster-home.png',
+      initials: 'KT',
+      cover: 'linear-gradient(135deg, #612b3f, #d76180)',
       redirectionUrl: 'https://kotturi-toaster-demo.vercel.app/',
-      description:
-        'A modern toast notification npm package with multiple animations, positions, durations, sticky notifications, and many more features. It is designed to be highly customizable and easy to use, making it the perfect choice for any Angular application.',
-      tags: ['Angular', 'npm', 'typescript'],
+      description: 'An Angular toast library with configurable placement, duration, sticky alerts, and animations.',
+      tags: ['Angular', 'npm', 'TypeScript'],
       isFlipped: false,
     },
     {
       name: 'Single Page To-do',
       displayPic: 'todo-image.png',
+      initials: 'TD',
+      cover: 'linear-gradient(135deg, #1d4065, #4288ad)',
       redirectionUrl: 'https://single-page-todo.vercel.app/',
-      description:
-        'A modern to-do app built with Firebase (Spark tier) and Angular, featuring user authentication, different priority levels, filtering, search, and designed for different individuals. ',
-      tags: ['Angular', 'Firebase', 'typescript', 'material'],
+      description: 'An Angular and Firebase task manager with sign-in, priorities, filtering, and search.',
+      tags: ['Angular', 'Firebase', 'TypeScript', 'Material'],
       isFlipped: false,
     },
     {
       name: 'Form Builder',
-      displayPic: 'work-in-progress.gif',
+      displayPic: '',
+      initials: 'FB',
+      cover: 'linear-gradient(135deg, #633c18, #c88842)',
       redirectionUrl: 'https://form-builder.vercel.app/',
-      description:
-        'A modern form builder built with Firebase (Spark tier) and Angular, featuring user authentication, different priority levels, filtering, search, and designed for different individuals. ',
-      tags: ['Angular', 'typescript', 'material'],
+      description: 'A form-building app made with Angular, TypeScript, and Angular Material.',
+      tags: ['Angular', 'TypeScript', 'Material'],
       isFlipped: false,
     },
   ];
@@ -105,23 +106,6 @@ export class ProjectsComponent {
         description: project.description
       }
     });
-  }
-
-  redirectTo(name: string) {
-    const project = this.projects.find((project) => project.name === name)!;
-    if (name === 'portfolio') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else if (project.redirectionUrl !== '')
-      window.open(project.redirectionUrl, '_blank');
-    else {
-      const originalDp = project.displayPic;
-      project.displayPic = '404.svg';
-
-      setTimeout(() => {
-        project.displayPic = originalDp;
-        console.log('Reverted object:', project);
-      }, 3000);
-    }
   }
 
   toggleCardFlip(event: MouseEvent) {

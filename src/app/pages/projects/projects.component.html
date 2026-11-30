@@ -9,11 +9,18 @@
     <div class="project-card" (click)="toggleCardFlip($event)">
       <div class="card-inner" [class.flipped]="project.isFlipped">
         <div class="card-front">
-          <div class="project-image">
+          <div class="project-image" [class.project-image--placeholder]="!project.displayPic">
+            @if (project.displayPic) {
             <img
               src="../../../assets/{{ project.displayPic }}"
               alt="{{ project.name }}"
             />
+            } @else {
+            <div class="project-art" [style.background]="project.cover" role="img" [attr.aria-label]="project.name + ' preview'">
+              <span>{{ project.initials }}</span>
+              <small>{{ project.name }}</small>
+            </div>
+            }
           </div>
           <div class="project-title">
             <h3>{{ project.name }}</h3>
@@ -42,8 +49,9 @@
               <span class="tag">{{ tag }}</span>
               }
             </div>
-            <button class="project-link" (click)="redirectTo(project.name)">
-              <span>View Project</span>
+            @if (project.redirectionUrl) {
+            <a class="project-link" [href]="project.redirectionUrl" target="_blank" rel="noopener noreferrer">
+              <span>Live demo</span>
               <svg
                 viewBox="0 0 24 24"
                 width="16"
@@ -57,7 +65,10 @@
                 <line x1="5" y1="12" x2="19" y2="12"></line>
                 <polyline points="12 5 19 12 12 19"></polyline>
               </svg>
-            </button>
+            </a>
+            } @else {
+            <span class="project-link project-link--unavailable" aria-label="Live demo not available">Demo unavailable</span>
+            }
           </div>
         </div>
       </div>
