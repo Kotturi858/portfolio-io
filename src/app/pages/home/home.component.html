@@ -11,7 +11,7 @@
         <span class="fw-bolder fs-1">Hi, I’m</span>
       </h1>
       <h2 class="name fw-bolder">
-        Bharath <mark style="color: #f5f5f5">Kotturi</mark>
+        Bharath <mark style="color: var(--theme-text)">Kotturi</mark>
       </h2>
       <p class="mb-3 fs-5">
         I have 5+ years of experience building web applications with Java, Spring Boot, Angular, and
@@ -102,9 +102,36 @@
     </div>
   </div>
   <div class="d-flex justify-content-center w-100">
-    <div class="svg-container">
-      <app-dpsvg class="d-flex justify-content-center"></app-dpsvg>
-    </div>
+    <svg class="hero-portrait" viewBox="0 0 400 420" role="img" aria-labelledby="hero-poster-title">
+      <title id="hero-poster-title">Bharath Kotturi - FOCUS</title>
+      <defs>
+        <!-- Both ink layers use the same letterforms, so their edges meet precisely. -->
+        <g id="hero-lettering" fill-rule="evenodd" transform="translate(5 18) scale(1 1.34)">
+          <!-- F -->
+          <path d="M0 4 H66 V35 H27 V113 H58 V143 H27 V272 H0 Z"/>
+          <!-- O -->
+          <path d="M110 0 Q145 0 145 42 V234 Q145 276 110 276 Q74 276 74 234 V42 Q74 0 110 0 Z
+                   M110 30 Q101 30 101 45 V231 Q101 246 110 246 Q118 246 118 231 V45 Q118 30 110 30 Z"/>
+          <!-- C -->
+          <path d="M225 88 H198 V46 Q198 30 189 30 Q180 30 180 46 V230 Q180 246 189 246 Q198 246 198 230 V184 H225 V234 Q225 276 189 276 Q153 276 153 234 V42 Q153 0 189 0 Q225 0 225 42 Z"/>
+          <!-- U -->
+          <path d="M233 4 H260 V230 Q260 246 269 246 Q278 246 278 230 V4 H305 V234 Q305 276 269 276 Q233 276 233 234 Z"/>
+          <!-- S -->
+          <path d="M386 85 H359 V46 Q359 30 350 30 Q341 30 341 46 V79 Q341 92 349 104 L373 139 Q386 158 386 180 V233 Q386 276 350 276 Q314 276 314 234 V192 H341 V230 Q341 246 350 246 Q359 246 359 230 V190 Q359 177 351 165 L327 130 Q314 111 314 89 V42 Q314 0 350 0 Q386 0 386 42 Z"/>
+        </g>
+        <image id="hero-photo" href="assets/bharath-portrait.png" x="8" y="58" width="384" height="355" preserveAspectRatio="xMidYMax meet"/>
+        <mask id="hero-silhouette" style="mask-type: alpha">
+          <use href="#hero-photo"/>
+        </mask>
+        <linearGradient id="hero-outline" x1="0" x2="0" y1="0" y2="276" gradientUnits="userSpaceOnUse">
+          <stop offset="76%" stop-color="#fff4de" stop-opacity="0"/>
+          <stop offset="89%" stop-color="#fff4de" stop-opacity=".9"/>
+        </linearGradient>
+      </defs>
+      <use href="#hero-lettering" fill="var(--theme-sand)"/>
+      <use href="#hero-photo"/>
+      <use href="#hero-lettering" fill="none" stroke="url(#hero-outline)" stroke-width="1.6" mask="url(#hero-silhouette)"/>
+    </svg>
   </div>
 </div>
 <dl class="portfolio-metrics container" aria-label="Experience and project metrics">

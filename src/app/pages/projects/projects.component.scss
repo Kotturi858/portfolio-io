@@ -132,7 +132,7 @@ $muted-ink: var(--theme-muted);
   border: 1px solid rgba(255, 255, 255, 0.23);
   border-radius: 0.65rem;
   background: rgba(8, 15, 31, 0.75);
-  color: var(--theme-sand);
+  color: #efe5d7;
   font: 600 0.78rem var(--portfolio-mono, monospace);
   backdrop-filter: blur(8px);
 }
@@ -385,11 +385,11 @@ $muted-ink: var(--theme-muted);
 }
 
 .project-action--primary {
-  background: var(--theme-slate);
+  background: var(--demo-surface, var(--theme-slate));
   color: white;
 }
 
-.project-action--primary:hover { background: var(--theme-slate); }
+.project-action--primary:hover { background: var(--demo-surface, var(--theme-slate)); }
 
 .project-action--secondary {
   border-color: rgba(215, 180, 143, 0.25);
@@ -415,7 +415,7 @@ $muted-ink: var(--theme-muted);
   place-items: center;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 50%;
-  background: rgba(47, 54, 68, 0.96);
+  background: var(--surface-raised);
   color: var(--theme-text);
   font-size: 1.5rem;
   cursor: pointer;

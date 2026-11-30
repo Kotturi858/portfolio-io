@@ -12,9 +12,11 @@
   margin: 10px 0;
 }
 
-.svg-container {
-  background: url('../../../assets/background.svg') no-repeat center;
-  background-size: inherit;
+.hero-portrait {
+  display: block;
+  width: min(100%, 33rem);
+  height: auto;
+  margin: 0 auto 1rem;
 }
 
 .portfolio-metrics {

@@ -3,4 +3,8 @@
   <a routerLink="/projects" routerLinkActive="active" ariaCurrentWhenActive="location">Projects</a>
   <a routerLink="/about" routerLinkActive="active" ariaCurrentWhenActive="page">About</a>
   <a href="/assets/Bharath_Kotturi.pdf" target="_blank" rel="noopener noreferrer">Résumé</a>
+  <button type="button" aria-label="Light theme" [attr.aria-pressed]="light"
+    [title]="light ? 'Switch to dark theme' : 'Switch to light theme'" (click)="toggleTheme()">
+    <span aria-hidden="true">@if (light) { &#9790; } @else { &#9728; }</span>
+  </button>
 </nav>

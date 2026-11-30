@@ -6,7 +6,7 @@
 
 
 html {
-  @include mat.theme((color: (theme-type: dark,
+  @include mat.theme((color: (
         primary: mat.$azure-palette,
         tertiary: mat.$blue-palette,
       ),
@@ -21,6 +21,8 @@ body {
 }
 
 body.mat-typography {
+  background-color: var(--theme-canvas);
+  color: var(--theme-text);
   margin: 0;
   font-family: var(--portfolio-sans);
   font-weight: 400;
@@ -86,3 +88,29 @@ body.mat-typography {
   --depth-floating: inset 0 1px 0 rgba(255,255,255,.13), 0 12px 32px rgba(0,0,0,.36);
   --surface-radius: 1rem;
 }
+
+html[data-bs-theme="light"] {
+  color-scheme: only light;
+  --theme-canvas: #faf9f4;
+  --theme-text: #182b23;
+  --theme-muted: #536157;
+  --theme-sand: #0f5132;
+  --theme-action: #0f5132;
+  --theme-slate: #b7d9c1;
+  --theme-edge: #847f74;
+  --surface-raised: #fffef9;
+  --surface-inset: #eeece4;
+  --surface-edge: #d6d3c8;
+  --demo-surface: #0f5132;
+  --error-text: #973b38;
+  --nav-glass: rgba(250,249,244,.93);
+  --chat-glass: rgba(250,249,244,.96);
+  --depth-raised: inset 0 1px 0 white, 0 3px 9px rgba(74,65,48,.14);
+  --depth-inset: inset 0 2px 5px rgba(74,65,48,.13), 0 1px 0 white;
+  --depth-floating: inset 0 1px 0 white, 0 9px 28px rgba(74,65,48,.19);
+
+  .profile-container svg[role="button"],
+  .profile-container svg[role="button"] path { fill: var(--theme-action); }
+}
+
+html[data-bs-theme="dark"] { color-scheme: dark; }

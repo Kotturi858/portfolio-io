@@ -7,10 +7,9 @@ import {
   slideInLeftOnEnterAnimation,
   swingOnEnterAnimation,
 } from 'angular-animations';
-import { DpsvgComponent } from './dpsvg/dpsvg.component';
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, MatTooltipModule, MatCardModule, DpsvgComponent],
+  imports: [RouterLink, MatTooltipModule, MatCardModule],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
   changeDetection: ChangeDetectionStrategy.Eager,
