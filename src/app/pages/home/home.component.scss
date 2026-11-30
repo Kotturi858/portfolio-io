@@ -1,4 +1,4 @@
-@import url(../../../styles.scss);
+
 
 .profile-container {
   text-align: left;
@@ -17,32 +17,19 @@
   background-size: inherit;
 }
 
-.my-class {
-  font-size: 10px !important;
+.portfolio-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1.5rem;
+  margin-block: 0 3rem;
 }
-
-//custom border
-.border-corner {
-  position: relative;
+.portfolio-metrics div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: .4rem;
+  border-top: 1px solid #534b5c;
+  padding-top: 1rem;
 }
-
-.border-corner::before,
-.border-corner::after {
-  content: "";
-  position: absolute;
-  background-color: #F5F5F5;
-}
-
-.border-corner::before {
-  width: 50%;
-  height: 2px;
-  top: 0;
-  left: 0;
-}
-
-.border-corner::after {
-  width: 50%;
-  height: 2px;
-  bottom: 0;
-  right: 0;
-}
+.portfolio-metrics dd { margin: 0; font: 600 2rem/1.1 var(--portfolio-mono); color: #eee6ff; }
+.portfolio-metrics dt { font-weight: 500; color: #c9c3cf; }

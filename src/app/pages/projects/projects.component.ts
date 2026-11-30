@@ -1,4 +1,5 @@
-
+import { RouterLink } from '@angular/router';
+import { SlicePipe } from '@angular/common';
 import { Component, Inject, ChangeDetectionStrategy } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
@@ -28,7 +29,7 @@ export class ProjectDescriptionDialog {
 
 @Component({
   selector: 'app-projects',
-  imports: [MatButtonModule, MatDialogModule],
+  imports: [MatButtonModule, MatDialogModule, SlicePipe, RouterLink],
   templateUrl: './projects.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './projects.component.scss',
@@ -132,3 +133,4 @@ export class ProjectsComponent {
     }
   }
 }
+

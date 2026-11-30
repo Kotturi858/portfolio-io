@@ -1,3 +1,4 @@
+<header class="container py-4"><h1>About Bharath</h1><p>I build Angular applications and Java services, and mentor developers through code reviews and technical discussions.</p></header>
 <div style="color: #f5f5f5">
   <cdk-accordion class="example-accordion w-100 z-n1">
     @for (item of items; track item; let index = $index) {
@@ -6,111 +7,87 @@
       class="example-accordion-item border border-0"
       expanded="true"
     >
-      <div
-        class="example-accordion-item-header fs-2"
-        tabindex="0"
-        [attr.id]="'accordion-header-' + index"
-        [attr.aria-expanded]="accordionItem.expanded"
-        [attr.aria-controls]="'accordion-body-' + index"
-        style="font-family: 'Montserrat Subrayada', serif; cursor: default"
-      >
-        {{ item }}
-      </div>
+      <header class="portfolio-heading px-3 mt-4">
+        <p class="eyebrow">{{ item.eyebrow }}</p>
+        <h2 [id]="'accordion-header-' + index">{{ item.title }}</h2>
+      </header>
       @if(accordionItem.expanded && index === 0) {
-      <div class="row d-flex justify-content-between flex-wrap mx-3">
-        @for(item of extractvalues(); track item; let index1 = $index) {
-        <section class="section col-md-4 col-12 my-2" [attr.aria-label]="item | titlecase">
-          <h3 class="skill-category">{{ item | titlecase }}</h3>
-          <div class="skill-reveal">
-            <div
-              class="skill-list"
-              [style.display]="accordionItem.expanded ? '' : 'none'"
-              [attr.id]="'accordion-body-' + index"
-              [attr.aria-labelledby]="'accordion-header-' + index"
-            >
-              @for(skill of skillTags[item]; track skill.tooltip) {
-              <span class="skill-chip" [matTooltip]="skill.tooltip">
-                @if(item === 'concepts' || item === 'architecture') {
-                <span
-                  class="material-symbols-outlined"
-                  aria-hidden="true"
-                >
-                  {{ skill.assetDet }}
-                </span>
-                } @else {
-                <img
-                  src="../../../assets/tech-icons/{{ skill.assetDet }}"
-                  width="24"
-                  height="24"
-                  [alt]="skill.tooltip"
-                />
-                }
-                <span>{{ skill.tooltip | titlecase }}</span>
-              </span>
-              }
+      <div class="stack">
+        <ul class="inline-skills core-stack" aria-label="Primary stack">
+          @for (skill of coreStack; track skill) {
+            <li>{{ skill }}</li>
+          }
+        </ul>
+        <dl class="supporting-skills">
+          @for (group of supportingSkills; track group.area) {
+            <div>
+              <dt>{{ group.area }}</dt>
+              <dd>
+                <ul class="inline-skills">
+                  @for (skill of group.skills; track skill) {
+                    <li>{{ skill }}</li>
+                  }
+                </ul>
+              </dd>
             </div>
-          </div>
-        </section>
-        }
+          }
+        </dl>
       </div>
       } @if(accordionItem.expanded && index === 1) {
-      <section class="experience-track">
-        <div class="container mt-3 mx-0 px-0">
-          <div>
-            <div>
-              <h4>Full Stack Developer - Infosys</h4>
-              <p class="mb-2">September 2021 - Present</p>
-              <ul class="achievements">
-                <li>
-                  Led the development of a mission-critical migration project
-                  for a leading automotive manufacturer, successfully delivering
-                  a full-stack application that improved operational efficiency
-                  by 40%
-                </li>
-                <li>
-                  Designed and implemented scalable full-stack features using
-                  Angular, Java, Spring Boot, and Node.js, with a focus on data
-                  processing and maintainability.
-                </li>
-                <li>
-                  Built unit and functional test coverage to 95% using Jasmine
-                  on the frontend and JUnit on the backend.
-                </li>
-                <li>
-                  Mentored a team of 4 junior developers, conducting code
-                  reviews and technical sessions to enhance team capabilities
-                </li>
-              </ul>
-            </div>
-            <div>
-              <div class="circle"></div>
-              <h4>Apprenticeship - ECIL</h4>
-              <p class="mb-2">June 2017 - November 2017</p>
-              <ul class="achievements">
-                <li>
-                  Contributed to the Continuous Air Monitoring Equipment
-                  project, focused on detecting radiation in the atmosphere.
-                </li>
-                <li>
-                  Designed and structured the circuit using Eagle software,
-                  laying the groundwork for successful project execution.
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
+      <section class="career-track" aria-label="Professional experience">
+        <article class="career-entry">
+          <p class="career-date">September 2021 - Present</p>
+          <h3>Full Stack Developer</h3>
+          <p class="career-subtitle">Infosys</p>
+          <ul class="career-details">
+            <li>
+              Led the development of a mission-critical migration project
+              for a leading automotive manufacturer, successfully delivering
+              a full-stack application that improved operational efficiency
+              by 40%.
+            </li>
+            <li>
+              Designed and implemented scalable full-stack features using
+              Angular, Java, Spring Boot, and Node.js, with a focus on data
+              processing and maintainability.
+            </li>
+            <li>
+              Built unit and functional test coverage to 95% using Jasmine
+              on the frontend and JUnit on the backend.
+            </li>
+            <li>
+              Mentored a team of 4 junior developers, conducting code
+              reviews and technical sessions to enhance team capabilities.
+            </li>
+          </ul>
+        </article>
       </section>
       } @if(accordionItem.expanded && index === 2) {
-      <div class="education-track">
-        @for (entry of timelineData; track entry.title) {
-          <article>
-            <p>{{ entry.title }}</p>
-            <div [innerHTML]="entry.content"></div>
-          </article>
-        }
+      <div class="career-track" aria-label="Education">
+        <article class="career-entry">
+          <p class="career-date">August 2018 - July 2021</p>
+          <h3>Bachelor of Engineering</h3>
+          <p class="career-subtitle">University College of Engineering - Osmania University, Hyderabad</p>
+          <ul class="career-details">
+            <li>Major in Electronics and Communication Engineering</li>
+            <li>Graduated with First Class Honors</li>
+            <li>Core coursework: Digital Signal Processing, Computer Networks, VLSI Design</li>
+            <li>Final year project: IoT-based Smart Home Automation System</li>
+          </ul>
+        </article>
+        <article class="career-entry">
+          <p class="career-date">September 2014 - December 2017</p>
+          <h3>Diploma in Communication Networks</h3>
+          <p class="career-subtitle">Government Institute of Electronics, Hyderabad</p>
+          <ul class="career-details">
+            <li>Completed a six-month apprenticeship at Electronics Corporation of India Limited (ECIL).</li>
+            <li>Explored applied physics and electronics through lab work in electrical measurements, circuit testing, signal frequency, and communication systems.</li>
+          </ul>
+        </article>
       </div>
       }
     </cdk-accordion-item>
     }
   </cdk-accordion>
 </div>
+

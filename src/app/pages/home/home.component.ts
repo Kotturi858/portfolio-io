@@ -1,3 +1,4 @@
+import { RouterLink } from '@angular/router';
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatTooltipModule } from '@angular/material/tooltip';
@@ -9,7 +10,7 @@ import {
 import { DpsvgComponent } from './dpsvg/dpsvg.component';
 @Component({
   selector: 'app-home',
-  imports: [MatTooltipModule, MatCardModule, DpsvgComponent],
+  imports: [RouterLink, MatTooltipModule, MatCardModule, DpsvgComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -25,3 +26,4 @@ export class HomeComponent {
     window.open(url, '_blank');
   }
 }
+

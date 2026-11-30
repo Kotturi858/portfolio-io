@@ -1,8 +1,8 @@
 <div class="projects-section">
-  <div class="section-header">
-    <h2 class="section-title">FEATURED PROJECTS</h2>
-    <div class="title-underline"></div>
-  </div>
+  <header class="portfolio-heading">
+    <p class="eyebrow">Portfolio</p>
+    <h1 class="projects-title">Projects</h1>
+    </header>
 
   <div class="projects-grid">
     @for(project of projects; track project.name) {
@@ -50,6 +50,9 @@
                     <span class="tag">{{ tag }}</span>
                   }
                 </div>
+                @if (project.name === 'Kallos Galleria') {
+                  <a routerLink="/projects/kallos-galleria" (click)="$event.stopPropagation()">Read the project story</a>
+                }
                 @if (project.redirectionUrl) {
                   <a class="project-link" [href]="project.redirectionUrl" target="_blank" rel="noopener noreferrer">
                     <span>Live demo</span>
@@ -80,3 +83,4 @@
 
   <br />
   <br />
+

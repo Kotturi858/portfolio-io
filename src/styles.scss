@@ -10,7 +10,7 @@ html {
         primary: mat.$azure-palette,
         tertiary: mat.$blue-palette,
       ),
-      typography: Roboto,
+      typography: Inter,
       density: 0,
     ));
 }
@@ -20,10 +20,10 @@ body {
   height: 100%;
 }
 
-body {
+body.mat-typography {
   margin: 0;
-  font-family: "Poppins", serif !important;
-  font-weight: 200;
+  font-family: var(--portfolio-sans);
+  font-weight: 400;
   font-style: normal;
 }
 
@@ -48,3 +48,25 @@ body {
   background: #1F1F1F;
   opacity: 1;
 }
+:root {
+  --portfolio-sans: Inter, system-ui, sans-serif;
+  --portfolio-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+.portfolio-heading {
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+.portfolio-heading :is(h1, h2) {
+  margin: 0;
+  color: #fafafa;
+  font: 700 1.75rem/1.2 var(--portfolio-sans);
+  letter-spacing: -.025em;
+}
+.portfolio-heading .eyebrow {
+  margin: 0 0 .4rem;
+  color: #b8adc9;
+  font: 500 .75rem/1.5 var(--portfolio-mono);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.skill-chip, .project-tags .tag { font-family: var(--portfolio-mono); }

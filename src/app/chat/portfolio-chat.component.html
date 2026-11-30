@@ -1,0 +1,70 @@
+<div class="chat-launcher" [class.chat-page-mode]="pageMode">
+  @if (pageMode || isOpen) {
+    <section class="chat-panel" role="dialog" aria-labelledby="chat-title" aria-modal="false">
+      <header class="chat-header">
+        <div>
+          <p class="chat-eyebrow">PORTFOLIO ASSISTANT</p>
+          <h2 id="chat-title">Ask Bharath</h2>
+        </div>
+        <button class="icon-button" type="button" aria-label="Close chat" (click)="toggle()">×</button>
+      </header>
+
+      <div class="chat-body" aria-live="polite" aria-relevant="additions text">
+        @if (messages.length === 0) {
+          <p class="intro">Ask about Bharath’s experience, projects, and technical approach.</p>
+          <div class="suggestions" aria-label="Suggested questions">
+            @for (suggestion of suggestions; track suggestion) {
+              <button type="button" (click)="send(suggestion)" [disabled]="isSending">{{ suggestion }}</button>
+            }
+          </div>
+        }
+
+        @for (message of messages; track trackMessage($index)) {
+          <article class="message" [class.user-message]="message.role === 'user'">
+            <p>{{ message.content }}</p>
+            @if (message.sources?.length) {
+              <ul class="sources" aria-label="Sources">
+                @for (source of message.sources; track source.url) {
+                  <li><a [href]="source.url">{{ source.title }}</a></li>
+                }
+              </ul>
+            }
+          </article>
+        }
+
+        @if (isSending) {
+          <p class="chat-status" role="status">Thinking…</p>
+        }
+        @if (errorMessage) {
+          <p class="chat-error" role="alert">{{ errorMessage }}</p>
+        }
+      </div>
+
+      <form class="chat-form" (ngSubmit)="send()">
+        <label class="visually-hidden" for="chat-message">Your question</label>
+        <input
+          #messageInput
+          id="chat-message"
+          name="message"
+          [(ngModel)]="draft"
+          maxlength="1000"
+          autocomplete="off"
+          placeholder="Ask a question…"
+          [disabled]="isSending"
+        />
+        <button type="submit" [disabled]="!draft.trim() || isSending">Send</button>
+      </form>
+    </section>
+  }
+  @if (!pageMode) {
+  <button
+    class="chat-toggle"
+    type="button"
+    [attr.aria-expanded]="isOpen"
+    [attr.aria-label]="isOpen ? 'Close Ask Bharath chat' : 'Ask Bharath a question'"
+    (click)="toggle()"
+  >
+    <span aria-hidden="true">{{ isOpen ? '×' : 'Chat with Bharath' }}</span>
+  </button>
+  }
+</div>

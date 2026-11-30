@@ -1,52 +1,6 @@
-@if(iconsReady){
-<div class="d-flex justify-content-center">
-  <nav
-    class="navbar h-auto d-flex justify-content-center align-items-center my-1 z-3"
-  >
-    <div class="d-flex justify-content-center align-items-center flex-wrap">
-      <section>
-        <mat-button-toggle-group
-          name="favoriteColor"
-          aria-label="Favorite Color"
-          [hideSingleSelectionIndicator]="true"
-          class=""
-          style="backdrop-filter: blur(3px)"
-        >
-          @for (navButton of navButtons; track navButton.icon){
-          <mat-button-toggle
-            id="myDiv"
-            [ngClass]="{
-              uthine: activeSection === navButton.label,
-              pithine: activeSection !== navButton.label
-            }"
-          >
-            <a
-              class="text-danger mx-1 d-flex align-items-center text-decoration-none"
-              role="button"
-              [matTooltip]="navButton.tooltip"
-              #tooltip="matTooltip"
-              [href]="navButton.label"
-            >
-              <span
-                class="material-symbols-outlined"
-                style="color: lavenderblush"
-              >
-                {{ navButton.icon }}
-              </span>
-              <span
-                class="fs-5 text-light ms-2 nav-text"
-                [ngClass]="{
-                  uthine: activeSection === navButton.label,
-                  pithine: activeSection !== navButton.label
-                }"
-                >{{ navButton.tooltip | titlecase }}</span
-              >
-            </a>
-          </mat-button-toggle>
-          }
-        </mat-button-toggle-group>
-      </section>
-    </div>
-  </nav>
-</div>
-}
+<nav aria-label="Main navigation">
+  <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">Home</a>
+  <a routerLink="/projects" routerLinkActive="active" ariaCurrentWhenActive="location">Projects</a>
+  <a routerLink="/about" routerLinkActive="active" ariaCurrentWhenActive="page">About</a>
+  <a href="/assets/Bharath_Kotturi.pdf" target="_blank" rel="noopener noreferrer">Résumé</a>
+</nav>
