@@ -53,7 +53,7 @@ export class PortfolioChatComponent implements OnDestroy {
 
   readonly suggestions = [
     'What does Bharath specialize in?',
-    'Tell me about Kallos Galleria',
+    'Tell me about Quizzie',
     'How does he approach architecture?',
   ];
 

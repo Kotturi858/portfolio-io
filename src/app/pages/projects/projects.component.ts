@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, inject, OnDestroy, ViewChild } from '@angular/core';
-import { RouterLink } from '@angular/router';
 
 interface ProjectCard {
   name: string;
@@ -12,14 +11,12 @@ interface ProjectCard {
   blueprintImage?: string;
   redirectionUrl?: string;
   demoVideoUrl?: string;
-  caseStudyUrl?: string;
   pinColor: string;
   tilt: string;
 }
 
 @Component({
   selector: 'app-projects',
-  imports: [RouterLink],
   templateUrl: './projects.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './projects.component.scss',
@@ -68,24 +65,6 @@ export class ProjectsComponent implements OnDestroy {
       tilt: '1.2deg',
     },
     {
-      name: 'Kallos Galleria',
-      category: 'Digital art gallery',
-      blueprintImage: '/assets/project-blueprints/kallos-galleria.png',
-      redirectionUrl: 'https://chitra-kala.vercel.app/',
-      caseStudyUrl: '/projects/kallos-galleria',
-      description: 'An image gallery with AWS S3 storage, high-resolution uploads, and optimized image loading.',
-      problem: 'Makes high-resolution artwork practical to upload, store, and browse in a gallery experience.',
-      architecture: 'Angular and Node.js application stack with AWS S3 for image storage and NgOptimizedImage for image delivery.',
-      highlights: [
-        'High-resolution image uploads.',
-        'AWS S3-backed image storage.',
-        'Optimized image loading.',
-      ],
-      tags: ['Angular', 'Node.js', 'AWS S3', 'NgOptimizedImage'],
-      pinColor: '#a575e8',
-      tilt: '-0.6deg',
-    },
-    {
       name: 'Kotturi Toaster',
       category: 'Angular notification library',
       blueprintImage: '/assets/project-blueprints/kotturi-toaster.png',
@@ -100,35 +79,6 @@ export class ProjectsComponent implements OnDestroy {
       tags: ['Angular', 'npm', 'TypeScript'],
       pinColor: '#ff785f',
       tilt: '0.8deg',
-    },
-    {
-      name: 'Single Page To-do',
-      category: 'Task management app',
-      blueprintImage: '/assets/project-blueprints/single-page-todo.png',
-      redirectionUrl: 'https://single-page-todo.vercel.app/',
-      description: 'An Angular and Firebase task manager with sign-in, priorities, filtering, and search.',
-      problem: 'Helps users keep tasks organized, prioritize work, and find items through filters and search.',
-      architecture: 'Angular frontend with Firebase services for the application experience and sign-in.',
-      highlights: [
-        'Task priorities and filtering.',
-        'Search and sign-in.',
-      ],
-      tags: ['Angular', 'Firebase', 'TypeScript', 'Material'],
-      pinColor: '#638cff',
-      tilt: '-1.1deg',
-    },
-    {
-      name: 'Form Builder',
-      category: 'Form-building app',
-      blueprintImage: '/assets/project-blueprints/form-builder.png',
-      redirectionUrl: 'https://form-builder.vercel.app/',
-      description: 'A form-building app made with Angular, TypeScript, and Angular Material.',
-      problem: 'Provides a visual starting point for assembling forms instead of hand-building every form interface.',
-      architecture: 'Angular and TypeScript application using Angular Material components.',
-      highlights: [],
-      tags: ['Angular', 'TypeScript', 'Material'],
-      pinColor: '#ff935f',
-      tilt: '0.7deg',
     },
   ];
 
