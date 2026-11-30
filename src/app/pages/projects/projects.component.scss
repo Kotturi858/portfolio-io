@@ -263,8 +263,9 @@ $muted-ink: #c9c4d0;
   overflow-y: auto;
   place-items: center;
   padding: clamp(0.75rem, 3vw, 2rem);
-  background: rgba(8, 9, 15, 0.76);
-  backdrop-filter: blur(10px);
+  background: rgba(20, 17, 26, .7);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   animation: project-backdrop-enter 180ms ease-out both;
 }
 

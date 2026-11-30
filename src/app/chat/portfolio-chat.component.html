@@ -11,12 +11,12 @@
             <g class="mascot-bot">
               <path d="M28 7v5" class="mascot-antenna" />
               <circle cx="28" cy="6" r="2.2" class="mascot-antenna-tip" />
-              <rect x="10" y="13" width="36" height="35" rx="13" class="mascot-face" />
+              <rect x="6" y="12" width="44" height="37" rx="14" class="mascot-face" />
               <g class="mascot-eyes">
-                <ellipse cx="21" cy="28" rx="2.3" ry="3.1" class="mascot-eye" />
-                <ellipse cx="35" cy="28" rx="2.3" ry="3.1" class="mascot-eye" />
+                <ellipse cx="19" cy="27" rx="3" ry="4.5" class="mascot-eye" />
+                <ellipse cx="37" cy="27" rx="3" ry="4.5" class="mascot-eye" />
               </g>
-              <path d="M22 37q6 5 12 0" class="mascot-mouth" />
+              <path d="M21 36q7 8 14 0" class="mascot-mouth" />
             </g>
           </svg>
         </div>
@@ -83,7 +83,14 @@
     [attr.aria-label]="isOpen ? 'Close Ask Bharath chat' : 'Ask Bharath a question'"
     (click)="toggle()"
   >
-    <span aria-hidden="true">{{ isOpen ? '×' : 'Chat with Bharath' }}</span>
+    <svg viewBox="0 0 56 48" width="56" height="48" aria-hidden="true" focusable="false">
+      <rect x="1" y="1" width="54" height="46" rx="17" fill="#27242c" stroke="#534b5d"/>
+        <g class="launcher-eyes" fill="#b6a6c7">
+          <rect x="16" y="16" width="6" height="11" rx="3"/>
+          <rect x="34" y="16" width="6" height="11" rx="3"/>
+        </g>
+        <path d="M24 30q4 4 8 0" fill="none" stroke="#a093af" stroke-width="2" stroke-linecap="round"/>
+    </svg>
   </button>
   }
 </div>
