@@ -1,0 +1,18 @@
+{
+  "": {
+    "title": "Bharath Kotturi | Java & Angular Full-Stack Developer",
+    "description": "Bharath Kotturi builds full-stack applications with Java, Spring Boot, Angular, and Node.js. Explore his projects, engineering experience, and résumé."
+  },
+  "projects": {
+    "title": "Bharath Kotturi’s Software Projects",
+    "description": "Explore Bharath Kotturi’s Portfolio, Quizzie, and Kotturi Toaster projects, including their architecture and the problems each one solves."
+  },
+  "about": {
+    "title": "About Bharath Kotturi | Experience & Education",
+    "description": "Learn about Bharath Kotturi’s work at EY GDS and Infosys, his engineering education, and his experience building Java services and Angular applications."
+  },
+  "chat": {
+    "title": "Ask Bharath | Portfolio Assistant",
+    "description": "Ask the portfolio assistant about Bharath Kotturi’s skills, projects, and experience."
+  }
+}
